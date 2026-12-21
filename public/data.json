@@ -1,0 +1,110 @@
+[
+  {
+    "id": 1,
+    "title": "The Lost Kingdom",
+    "author": "John Smith",
+    "description": "An adventurous story about a young explorer searching for a mysterious lost kingdom.",
+    "category": "Story",
+    "available_quantity": 5,
+    "image_url": "https://images.unsplash.com/photo-1544947950-fa07a98d237f?w=400"
+  },
+  {
+    "id": 2,
+    "title": "The Silent Forest",
+    "author": "Emily Carter",
+    "description": "A mysterious tale of friendship, courage, and secrets hidden deep inside a forest.",
+    "category": "Story",
+    "available_quantity": 3,
+    "image_url": "https://images.unsplash.com/photo-1512820790803-83ca734da794?w=400"
+  },
+  {
+    "id": 3,
+    "title": "Journey to the Stars",
+    "author": "Michael Brown",
+    "description": "A fascinating adventure about space exploration and discovering unknown worlds.",
+    "category": "Science",
+    "available_quantity": 7,
+    "image_url": "https://images.unsplash.com/photo-1462331940025-496dfbfc7564?w=400"
+  },
+  {
+    "id": 4,
+    "title": "Modern JavaScript",
+    "author": "David Miller",
+    "description": "A beginner-friendly guide to JavaScript, covering variables, functions, arrays, objects, and modern ES6 features.",
+    "category": "Tech",
+    "available_quantity": 10,
+    "image_url": "https://images.unsplash.com/photo-1515879218367-8466d910aaa4?w=400"
+  },
+  {
+    "id": 5,
+    "title": "React for Beginners",
+    "author": "Sarah Wilson",
+    "description": "Learn React step by step, including components, props, state, hooks, and building interactive web applications.",
+    "category": "Tech",
+    "available_quantity": 6,
+    "image_url": "https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=400"
+  },
+  {
+    "id": 6,
+    "title": "The Mystery of Time",
+    "author": "Robert Green",
+    "description": "A thrilling fictional story about time travel and unexpected adventures across different eras.",
+    "category": "Story",
+    "available_quantity": 4,
+    "image_url": "https://images.unsplash.com/photo-1519682337058-a94d519337bc?w=400"
+  },
+  {
+    "id": 7,
+    "title": "Introduction to Artificial Intelligence",
+    "author": "Daniel Harris",
+    "description": "Explore artificial intelligence, machine learning, neural networks, and the future of intelligent technology.",
+    "category": "Tech",
+    "available_quantity": 8,
+    "image_url": "https://images.unsplash.com/photo-1677442136019-21780ecad995?w=400"
+  },
+  {
+    "id": 8,
+    "title": "The Human Brain",
+    "author": "Laura Anderson",
+    "description": "Discover how the human brain works, including memory, emotions, intelligence, and cognitive development.",
+    "category": "Science",
+    "available_quantity": 5,
+    "image_url": "https://images.unsplash.com/photo-1559757175-0eb30cd8c063?w=400"
+  },
+  {
+    "id": 9,
+    "title": "Ocean of Secrets",
+    "author": "James Wilson",
+    "description": "An exciting underwater adventure filled with mysterious creatures and hidden treasures.",
+    "category": "Story",
+    "available_quantity": 9,
+    "image_url": "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?w=400"
+  },
+  {
+    "id": 10,
+    "title": "Web Development Mastery",
+    "author": "Alex Johnson",
+    "description": "A practical guide to HTML, CSS, JavaScript, React, and modern full-stack web development.",
+    "category": "Tech",
+    "available_quantity": 12,
+    "image_url": "https://images.unsplash.com/photo-1461749280684-dccba630e2f6?w=400"
+  },
+  {
+    "id": 11,
+    "title": "The Universe Explained",
+    "author": "Christopher Lee",
+    "description": "Understand galaxies, black holes, planets, stars, and the fascinating mysteries of our universe.",
+    "category": "Science",
+    "available_quantity": 6,
+    "image_url": "https://images.unsplash.com/photo-1446776811953-b23d57bd21aa?w=400"
+  },
+  {
+    "id": 12,
+    "title": "Dream Beyond Limits",
+    "author": "Olivia Martin",
+    "description": "An inspiring story about determination, personal growth, and overcoming life's biggest challenges.",
+    "category": "Story",
+    "available_quantity": 2,
+    "image_url": "https://images.unsplash.com/photo-1516979187457-637abb4f9353?w=400"
+  }
+]
