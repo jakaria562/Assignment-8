@@ -4,48 +4,11 @@ import { FaBookOpen } from "react-icons/fa";
 import FeaturedBooksSection from "./FeaturedBooksSection";
 import ChooseUs from "./ChooseUs";
 import ReadingBenefits from "./ReadingBenefits";
-const books = [
-  {
-    id: "1",
-    title: "The Alchemist",
-    author: "Paulo Coelho",
-    category: "Story",
-    description:
-      "A journey of following your dreams and discovering your destiny.",
-    image_url:
-      "https://images.unsplash.com/photo-1544947950-fa07a98d237f?w=500",
-  },
-  {
-    id: "2",
-    title: "Atomic Habits",
-    author: "James Clear",
-    category: "Science",
-    description: "Learn how small habits can create remarkable results.",
-    image_url:
-      "https://images.unsplash.com/photo-1512820790803-83ca734da794?w=500",
-  },
-  {
-    id: "3",
-    title: "Clean Code",
-    author: "Robert C. Martin",
-    category: "Tech",
-    description: "A handbook of agile software craftsmanship.",
-    image_url:
-      "https://images.unsplash.com/photo-1532012197267-da84d127e765?w=500",
-  },
-  {
-    id: "4",
-    title: "The Power of Now",
-    author: "Eckhart Tolle",
-    category: "Story",
-    description:
-      "A guide to spiritual enlightenment and living in the present.",
-    image_url:
-      "https://images.unsplash.com/photo-1519682337058-a94d519337bc?w=500",
-  },
-];
 
-const Banner = () => {
+const Banner =async () => {
+    "use cache"
+    const res = await fetch("http://localhost:3000/data.json");
+const books = await res.json();
   return (
     <main>
       {/* Banner Section */}
@@ -110,10 +73,10 @@ const Banner = () => {
       {/* Featured Books Section */}
      <FeaturedBooksSection books={books} />
 
-      {/* Extra Section 1: Why Choose Us */}
+      {/* Why Choose Us */}
      <ChooseUs/>
 
-      {/* Extra Section 2: Reading Benefits */}
+      {/* Reading Benefits */}
       <ReadingBenefits/>
     </main>
   );

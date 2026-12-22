@@ -55,7 +55,7 @@ const FeaturedBooksSection = ({books}) => {
 
         <div className="text-center mt-10">
           <Link
-            href="/books"
+            href="/all-books"
             className="inline-block border border-purple-500 text-purple-600 px-7 py-3 rounded-lg font-semibold hover:bg-purple-600 hover:text-white transition"
           >
             View All Books
