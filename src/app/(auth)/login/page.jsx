@@ -1,8 +1,23 @@
-
+"use client"
 import Link from "next/link";
+import { useForm } from "react-hook-form";
 import { FaBookOpen, FaEnvelope, FaLock } from "react-icons/fa";
 
 const LoginPage = () => {
+  const {
+    register,
+    handleSubmit,
+    formState: { errors },
+  } = useForm({
+    defaultValues: { email: "" },
+  })
+
+  const handleLogin=(data)=>{
+   console.log(data)
+
+
+  }
+  console.log(errors,"erroes")
   return (
     <section className="min-h-screen flex items-center justify-center bg-gradient-to-br from-purple-50 via-white to-pink-50 px-4 py-12">
 
@@ -26,60 +41,71 @@ const LoginPage = () => {
         </div>
 
         {/* Form Design */}
-        <div className="space-y-5">
+    <form onSubmit={handleSubmit(handleLogin)}>
+  <div className="space-y-5">
 
-          <div>
-            <label className="block text-sm font-semibold text-gray-700 mb-2">
-              Email Address
-            </label>
+    <div>
+      <label className="block text-sm font-semibold text-gray-700 mb-2">
+        Email Address
+      </label>
 
-            <div className="flex items-center gap-3 border border-gray-200 rounded-lg px-4 focus-within:border-purple-500">
-              <FaEnvelope className="text-gray-400" />
-              <input
-                type="email"
-                placeholder="Enter your email"
-                className="w-full py-3 outline-none"
-              />
-            </div>
-          </div>
+      <div className="flex items-center gap-3 border border-gray-200 rounded-lg px-4 focus-within:border-purple-500">
+        <FaEnvelope className="text-gray-400" />
+        <input
+          type="email"
+          {...register("email",{required:"Enter Your Email"} )}
+          placeholder="Enter your email"
+          className="w-full py-3 outline-none"
+        />
+      </div>
+       {errors.email && < p className="text-red-500">{errors.email.message}
+        </p>}
+    </div>
+       
 
-          <div>
-            <label className="block text-sm font-semibold text-gray-700 mb-2">
-              Password
-            </label>
+    <div>
+      <label className="block text-sm font-semibold text-gray-700 mb-2">
+        Password
+      </label>
 
-            <div className="flex items-center gap-3 border border-gray-200 rounded-lg px-4 focus-within:border-purple-500">
-              <FaLock className="text-gray-400" />
-              <input
-                type="password"
-                placeholder="Enter your password"
-                className="w-full py-3 outline-none"
-              />
-            </div>
-          </div>
+      <div className="flex items-center gap-3 border border-gray-200 rounded-lg px-4 focus-within:border-purple-500">
+        <FaLock className="text-gray-400" />
+        <input
+          type="password"
+           {...register("password" ,{required:"Enter Your Password"})}
+          placeholder="Enter your password"
+          className="w-full py-3 outline-none"
+        />
+      </div>
+        {errors.password && < p className="text-red-500">{errors.password.message}
+        </p>}
+    </div>
 
-          <div className="text-right">
-            <span className="text-sm text-purple-600 cursor-pointer">
-              Forgot Password?
-            </span>
-          </div>
+    <div className="text-right">
+      <span className="text-sm text-purple-600 cursor-pointer">
+        Forgot Password?
+      </span>
+    </div>
 
-          <button className="w-full py-3 rounded-lg text-white font-semibold bg-gradient-to-r from-purple-600 via-pink-500 to-orange-500 hover:opacity-90 transition shadow-md">
-            Login
-          </button>
+    <button
+      type="submit"
+      className="w-full py-3 rounded-lg text-white font-semibold bg-gradient-to-r from-purple-600 via-pink-500 to-orange-500 hover:opacity-90 transition shadow-md"
+    >
+      Login
+    </button>
 
-        </div>
+  </div>
 
-        {/* Register Link */}
-        <p className="text-center text-gray-600 mt-7">
-          Don't have an account?{" "}
-          <Link
-            href="/register"
-            className="font-bold text-purple-600 hover:text-pink-500"
-          >
-            Register Now
-          </Link>
-        </p>
+  <p className="text-center text-gray-600 mt-7">
+    Dont have an account?{" "}
+    <Link
+      href="/register"
+      className="font-bold text-purple-600 hover:text-pink-500"
+    >
+      Register Now
+    </Link>
+  </p>
+</form>
 
         <Link
           href="/"

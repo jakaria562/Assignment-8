@@ -82,7 +82,7 @@ const BooksDetails = () => {
             Back to All Books
           </Link>
           <Link
-            href="/login"
+            href="/register"
             className="text-center mt-8 px-6 py-3 rounded-lg text-white font-semibold bg-gradient-to-r from-purple-600 via-pink-500 to-orange-500 hover:opacity-90 transition"
           >
             Borrow This Book
