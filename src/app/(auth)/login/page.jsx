@@ -1,7 +1,9 @@
-"use client"
+"use client";
+import { authClient } from "@/lib/auth-client";
+import { toast } from "react-toastify";
 import Link from "next/link";
 import { useForm } from "react-hook-form";
-import { FaBookOpen, FaEnvelope, FaLock } from "react-icons/fa";
+import { FaBookOpen, FaEnvelope, FaGoogle, FaLock } from "react-icons/fa";
 
 const LoginPage = () => {
   const {
@@ -10,19 +12,27 @@ const LoginPage = () => {
     formState: { errors },
   } = useForm({
     defaultValues: { email: "" },
-  })
+  });
 
-  const handleLogin=(data)=>{
-   console.log(data)
+  const handleLogin = async (data) => {
+    console.log(data);
 
-
-  }
-  console.log(errors,"erroes")
+    const { data: res, error } = await authClient.signIn.email({
+      email: data.email,
+      password: data.password,
+      rememberMe: true,
+      callbackURL: "/",
+    });
+    if (res) {
+      toast.success("Registration successful!");
+    } else if (error) {
+      toast.error(error.message);
+    }
+  };
+  console.log(errors, "erroes");
   return (
     <section className="min-h-screen flex items-center justify-center bg-gradient-to-br from-purple-50 via-white to-pink-50 px-4 py-12">
-
       <div className="w-full max-w-md bg-white p-8 rounded-2xl shadow-xl border border-gray-100">
-
         {/* Logo */}
         <div className="flex justify-center mb-5">
           <div className="bg-purple-100 text-purple-600 p-4 rounded-2xl">
@@ -41,71 +51,74 @@ const LoginPage = () => {
         </div>
 
         {/* Form Design */}
-    <form onSubmit={handleSubmit(handleLogin)}>
-  <div className="space-y-5">
+        <form onSubmit={handleSubmit(handleLogin)}>
+          <div className="space-y-5">
+            <div>
+              <label className="block text-sm font-semibold text-gray-700 mb-2">
+                Email Address
+              </label>
 
-    <div>
-      <label className="block text-sm font-semibold text-gray-700 mb-2">
-        Email Address
-      </label>
+              <div className="flex items-center gap-3 border border-gray-200 rounded-lg px-4 focus-within:border-purple-500">
+                <FaEnvelope className="text-gray-400" />
+                <input
+                  type="email"
+                  {...register("email", { required: "Enter Your Email" })}
+                  placeholder="Enter your email"
+                  className="w-full py-3 outline-none"
+                />
+              </div>
+              {errors.email && (
+                <p className="text-red-500">{errors.email.message}</p>
+              )}
+            </div>
 
-      <div className="flex items-center gap-3 border border-gray-200 rounded-lg px-4 focus-within:border-purple-500">
-        <FaEnvelope className="text-gray-400" />
-        <input
-          type="email"
-          {...register("email",{required:"Enter Your Email"} )}
-          placeholder="Enter your email"
-          className="w-full py-3 outline-none"
-        />
-      </div>
-       {errors.email && < p className="text-red-500">{errors.email.message}
-        </p>}
-    </div>
-       
+            <div>
+              <label className="block text-sm font-semibold text-gray-700 mb-2">
+                Password
+              </label>
 
-    <div>
-      <label className="block text-sm font-semibold text-gray-700 mb-2">
-        Password
-      </label>
+              <div className="flex items-center gap-3 border border-gray-200 rounded-lg px-4 focus-within:border-purple-500">
+                <FaLock className="text-gray-400" />
+                <input
+                  type="password"
+                  {...register("password", { required: "Enter Your Password" })}
+                  placeholder="Enter your password"
+                  className="w-full py-3 outline-none"
+                />
+              </div>
+              {errors.password && (
+                <p className="text-red-500">{errors.password.message}</p>
+              )}
+            </div>
 
-      <div className="flex items-center gap-3 border border-gray-200 rounded-lg px-4 focus-within:border-purple-500">
-        <FaLock className="text-gray-400" />
-        <input
-          type="password"
-           {...register("password" ,{required:"Enter Your Password"})}
-          placeholder="Enter your password"
-          className="w-full py-3 outline-none"
-        />
-      </div>
-        {errors.password && < p className="text-red-500">{errors.password.message}
-        </p>}
-    </div>
+            <div className="text-right">
+              <span className="text-sm text-purple-600 cursor-pointer">
+                Forgot Password?
+              </span>
+            </div>
 
-    <div className="text-right">
-      <span className="text-sm text-purple-600 cursor-pointer">
-        Forgot Password?
-      </span>
-    </div>
+            <button
+              type="submit"
+              className="w-full py-3 rounded-lg text-white font-semibold bg-gradient-to-r from-purple-600 via-pink-500 to-orange-500 hover:opacity-90 transition shadow-md"
+            >
+              Login
+            </button>
+             <button className="btn w-full border-purple-500 text-purple-500" >
+          <FaGoogle />
+          Login with google
+        </button>
+          </div>
 
-    <button
-      type="submit"
-      className="w-full py-3 rounded-lg text-white font-semibold bg-gradient-to-r from-purple-600 via-pink-500 to-orange-500 hover:opacity-90 transition shadow-md"
-    >
-      Login
-    </button>
-
-  </div>
-
-  <p className="text-center text-gray-600 mt-7">
-    Dont have an account?{" "}
-    <Link
-      href="/register"
-      className="font-bold text-purple-600 hover:text-pink-500"
-    >
-      Register Now
-    </Link>
-  </p>
-</form>
+          <p className="text-center text-gray-600 mt-7">
+            Dont have an account?{" "}
+            <Link
+              href="/register"
+              className="font-bold text-purple-600 hover:text-pink-500"
+            >
+              Register Now
+            </Link>
+          </p>
+        </form>
 
         <Link
           href="/"
@@ -113,7 +126,6 @@ const LoginPage = () => {
         >
           ← Back to Home
         </Link>
-
       </div>
     </section>
   );
