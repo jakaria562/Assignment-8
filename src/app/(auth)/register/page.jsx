@@ -3,7 +3,7 @@ import { authClient } from "@/lib/auth-client";
 import { toast } from "react-toastify";
 import Link from "next/link";
 import { useForm } from "react-hook-form";
-import { FaBookOpen, FaUser, FaEnvelope, FaLock, FaGoogle } from "react-icons/fa";
+import { FaBookOpen, FaUser, FaEnvelope, FaLock, FaGoogle, FaUserSecret } from "react-icons/fa";
 
 const RegisterPage = () => {
   const {
@@ -70,6 +70,28 @@ const RegisterPage = () => {
               </div>
               {errors.name && (
                 <p className="text-red-500">{errors.name.message}</p>
+              )}
+            </div>
+            {/* Photo url */}
+            <div>
+              <label className="block text-sm font-semibold text-gray-700 mb-2">
+              Photo URl
+              </label>
+
+              <div className="flex items-center gap-3 border border-gray-200 rounded-lg px-4 focus-within:border-purple-500">
+              <FaUserSecret className="text-gray-400" />
+
+
+                <input
+                  type="url"
+                  {...register("name", { required: "Enter Your Photo Url" })}
+                  placeholder="Enter your photo url"
+                  className="w-full py-3 outline-none"
+                  required
+                />
+              </div>
+              {errors.photo && (
+                <p className="text-red-500">{errors.photo.message}</p>
               )}
             </div>
 

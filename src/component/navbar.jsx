@@ -4,16 +4,17 @@
 import { useState } from "react";
 import Link from "next/link";
 import { FaBars, FaTimes } from "react-icons/fa";
+import { authClient } from "@/lib/auth-client";
 
 const Navbar = () => {
   const [menuOpen, setMenuOpen] = useState(false);
-
+const { data: session } = authClient.useSession()
+const user = session?.user
   // Demo login condition
-  const isLoggedIn = false;
-  const userName = "Jakaria";
+  
 
   return (
-    <nav className="bg-white shadow-md px-5 md:px-10">
+    <nav className="sticky top-0 z-50 bg-white shadow-md px-5 md:px-10">
 
       <div className="max-w-7xl mx-auto flex items-center justify-between h-20">
 
@@ -56,15 +57,19 @@ const Navbar = () => {
         {/* Desktop Login / Logout */}
         <div className="hidden md:flex items-center gap-4">
 
-          {isLoggedIn ? (
+          {user? (
             <>
-              <span className="font-semibold bg-gradient-to-r from-purple-600 to-pink-500 bg-clip-text text-transparent">
-                {userName}
+              <div className="flex flex-col m-2">
+                <span className="font-semibold text-purple-600">
+                {user.name}
               </span>
 
-              <button className="px-5 py-2 rounded-lg text-white font-semibold bg-gradient-to-r from-red-500 to-orange-500 hover:from-red-600 hover:to-orange-600 transition">
+            
+              <button className=" px-8 py-3 rounded-lg text-white font-semibold bg-gradient-to-r from-purple-600 to-pink-500 hover:from-purple-700 hover:to-pink-600 transition"  onClick={async()=> await authClient.signOut()}>
                 Logout
               </button>
+              </div>
+             
             </>
           ) : (
             <Link
@@ -117,20 +122,23 @@ const Navbar = () => {
             My Profile
           </Link>
 
-          {isLoggedIn ? (
+          {user? (
             <>
-              <span className="font-semibold text-purple-600">
-                {userName}
+             <div className="flex flex-col m-2">
+               <span className="font-semibold text-purple-600">
+                {user.name}
               </span>
 
-              <button className="w-fit px-5 py-2 rounded-lg text-white bg-gradient-to-r from-red-500 to-orange-500">
+           
+              <button className=" px-8 py-3 rounded-lg text-white font-semibold bg-gradient-to-r from-purple-600 to-pink-500 hover:from-purple-700 hover:to-pink-600 transition" onClick={async()=>await authClient.signOut()}>
                 Logout
               </button>
+             </div>
+           
             </>
           ) : (
             <Link
               href="/login"
-              onClick={() => setMenuOpen(false)}
               className="w-fit px-6 py-2 rounded-lg font-bold bg-gradient-to-r from-purple-100 to-pink-100 border border-purple-300"
             >
               <span className="bg-gradient-to-r from-purple-600 to-pink-500 bg-clip-text text-transparent">
