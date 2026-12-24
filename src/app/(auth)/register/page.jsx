@@ -1,39 +1,80 @@
+
 "use client";
+
 import { authClient } from "@/lib/auth-client";
 import { toast } from "react-toastify";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useForm } from "react-hook-form";
-import { FaBookOpen, FaUser, FaEnvelope, FaLock, FaGoogle, FaUserSecret } from "react-icons/fa";
+import {
+  FaBookOpen,
+  FaUser,
+  FaEnvelope,
+  FaLock,
+  FaUserSecret,
+  FaGoogle,
+} from "react-icons/fa";
 
 const RegisterPage = () => {
+  const router = useRouter();
+
   const {
     register,
     handleSubmit,
-    formState: { errors },
+    formState: { errors, isSubmitting },
   } = useForm({
-    defaultValues: { email: "" },
+    defaultValues: {
+      name: "",
+      photo: "",
+      email: "",
+      password: "",
+    },
   });
 
   const handleRegister = async (data) => {
-    console.log(data);
-    const { email, name, photo, password } = data;
-    const { data: res, error } = await authClient.signUp.email({
-      name: name,
-      email: email,
-      password: password,
-      image: photo,
-      callbackURL: "/",
-    });
-    if (res) {
-      toast.success("Registration successful!");
-    } else if (error) {
-      toast.error(error.message);
+    try {
+      const { name, email, photo, password } = data;
+
+      const { data: res, error } = await authClient.signUp.email({
+        name,
+        email,
+        password,
+        image: photo,
+      });
+
+      if (error) {
+        toast.error(error.message);
+        return;
+      }
+
+      if (res) {
+        toast.success("Registration successful! Please login.");
+
+        setTimeout(() => {
+          router.push("/login");
+        }, 1500);
+      }
+    } catch (error) {
+      toast.error(error.message || "Something went wrong!");
     }
   };
-  console.log(errors, "erroes");
+
+  const handleGoogleSignin = async () => {
+  const { data, error } = await authClient.signIn.social({
+    provider: "google",
+    callbackURL: "/",
+  });
+
+  console.log(data,"data")
+  if (error) {
+    toast.error(error.message);
+  }
+};
+
   return (
     <section className="min-h-screen flex items-center justify-center bg-gradient-to-br from-purple-50 via-white to-pink-50 px-4 py-12">
       <div className="w-full max-w-md bg-white p-8 rounded-2xl shadow-xl border border-gray-100">
+
         {/* Logo */}
         <div className="flex justify-center mb-5">
           <div className="bg-purple-100 text-purple-600 p-4 rounded-2xl">
@@ -46,11 +87,16 @@ const RegisterPage = () => {
           <h1 className="text-3xl font-bold bg-gradient-to-r from-purple-600 via-pink-500 to-orange-500 bg-clip-text text-transparent">
             Create Account
           </h1>
+
+          <p className="text-gray-500 mt-2">
+            Join BookNest and start your reading journey.
+          </p>
         </div>
 
-        {/* Register Form Design */}
+        {/* Register Form */}
         <form onSubmit={handleSubmit(handleRegister)}>
           <div className="space-y-5">
+
             {/* Name */}
             <div>
               <label className="block text-sm font-semibold text-gray-700 mb-2">
@@ -62,38 +108,23 @@ const RegisterPage = () => {
 
                 <input
                   type="text"
-                  {...register("name", { required: "Enter Your Fill Name" })}
+                  {...register("name", {
+                    required: "Enter Your Full Name",
+                  })}
                   placeholder="Enter your full name"
                   className="w-full py-3 outline-none"
-                  required
                 />
               </div>
+
               {errors.name && (
-                <p className="text-red-500">{errors.name.message}</p>
+                <p className="text-red-500 text-sm mt-1">
+                  {errors.name.message}
+                </p>
               )}
             </div>
-            {/* Photo url */}
-            <div>
-              <label className="block text-sm font-semibold text-gray-700 mb-2">
-              Photo URl
-              </label>
 
-              <div className="flex items-center gap-3 border border-gray-200 rounded-lg px-4 focus-within:border-purple-500">
-              <FaUserSecret className="text-gray-400" />
-
-
-                <input
-                  type="url"
-                  {...register("name", { required: "Enter Your Photo Url" })}
-                  placeholder="Enter your photo url"
-                  className="w-full py-3 outline-none"
-                  required
-                />
-              </div>
-              {errors.photo && (
-                <p className="text-red-500">{errors.photo.message}</p>
-              )}
-            </div>
+            {/* Photo URL */}
+            
 
             {/* Email */}
             <div>
@@ -106,14 +137,18 @@ const RegisterPage = () => {
 
                 <input
                   type="email"
-                  {...register("email", { required: "Enter Your Email" })}
+                  {...register("email", {
+                    required: "Enter Your Email",
+                  })}
                   placeholder="Enter your email"
                   className="w-full py-3 outline-none"
-                  required
                 />
               </div>
+
               {errors.email && (
-                <p className="text-red-500">{errors.email.message}</p>
+                <p className="text-red-500 text-sm mt-1">
+                  {errors.email.message}
+                </p>
               )}
             </div>
 
@@ -128,25 +163,36 @@ const RegisterPage = () => {
 
                 <input
                   type="password"
-                  {...register("password", { required: "Enter Your Password" })}
+                  {...register("password", {
+                    required: "Enter Your Password",
+                    minLength: {
+                      value: 8,
+                      message: "Password must be at least 8 characters",
+                    },
+                  })}
                   placeholder="Create a password"
                   className="w-full py-3 outline-none"
-                  required
                 />
               </div>
+
               {errors.password && (
-                <p className="text-red-500">{errors.password.message}</p>
+                <p className="text-red-500 text-sm mt-1">
+                  {errors.password.message}
+                </p>
               )}
             </div>
 
             {/* Register Button */}
             <button
               type="submit"
-              className="w-full py-3 rounded-lg text-white font-semibold bg-gradient-to-r from-purple-600 via-pink-500 to-orange-500 hover:opacity-90 transition shadow-md"
+              disabled={isSubmitting}
+              className="w-full py-3 rounded-lg text-white font-semibold bg-gradient-to-r from-purple-600 via-pink-500 to-orange-500 hover:opacity-90 transition shadow-md disabled:opacity-60"
             >
-              Create Account
+              {isSubmitting ? "Creating Account..." : "Create Account"}
             </button>
-            <button className="btn w-full border-purple-500 text-purple-500" >
+
+            
+                          <button className="btn w-full border-purple-500 text-purple-500" onClick={handleGoogleSignin}>
                       <FaGoogle />
                       Login with google
                     </button>
@@ -163,6 +209,7 @@ const RegisterPage = () => {
             </Link>
           </p>
         </form>
+
         {/* Home Link */}
         <Link
           href="/"

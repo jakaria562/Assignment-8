@@ -60,7 +60,7 @@ const user = session?.user
           {user? (
             <>
               <div className="flex flex-col m-2">
-                <span className="font-semibold text-purple-600">
+                <span className="font-semibold text-center text-purple-600">
                 {user.name}
               </span>
 
@@ -125,7 +125,7 @@ const user = session?.user
           {user? (
             <>
              <div className="flex flex-col m-2">
-               <span className="font-semibold text-purple-600">
+               <span className="font-semibold text-center text-purple-600">
                 {user.name}
               </span>
 
