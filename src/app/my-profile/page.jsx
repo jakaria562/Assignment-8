@@ -1,7 +1,9 @@
 
 "use client";
 
+import Navbar from "@/component/navbar";
 import { authClient } from "@/lib/auth-client";
+import Link from "next/link";
 import { FaUser, FaEnvelope, FaCheckCircle, FaTimesCircle } from "react-icons/fa";
 
 const MyProfile = () => {
@@ -30,7 +32,9 @@ const MyProfile = () => {
   const user = session.user;
 
   return (
-    <main className="min-h-screen bg-gray-50 px-5 py-16">
+   <div>
+    <Navbar/>
+     <main className="min-h-screen bg-gray-50 px-5 py-16">
       <div className="max-w-3xl mx-auto">
 
         <div className="bg-white rounded-2xl shadow-lg overflow-hidden">
@@ -117,11 +121,17 @@ const MyProfile = () => {
                 </p>
               </div>
             </div>
-
+           <Link
+  href="/my-profile/update"
+  className="inline-block mt-6 px-6 py-3 rounded-lg text-white font-semibold bg-gradient-to-r from-purple-600 via-pink-500 to-orange-500 hover:opacity-90 transition"
+>
+  Update Information
+</Link>
           </div>
         </div>
       </div>
     </main>
+   </div>
   );
 };
 
