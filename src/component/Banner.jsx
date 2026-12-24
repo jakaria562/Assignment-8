@@ -4,11 +4,10 @@ import { FaBookOpen } from "react-icons/fa";
 import FeaturedBooksSection from "./FeaturedBooksSection";
 import ChooseUs from "./ChooseUs";
 import ReadingBenefits from "./ReadingBenefits";
-
+import books from "@/data/data.json";
 const Banner =async () => {
     "use cache"
-    const res = await fetch("http://localhost:3000/data.json");
-const books = await res.json();
+  
   return (
     <main>
       {/* Banner Section */}

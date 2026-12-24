@@ -3,6 +3,7 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
+import Navbar from "@/component/navbar";
 
 const AllBooks = () => {
   const [books, setBooks] = useState([]);
@@ -33,6 +34,7 @@ const AllBooks = () => {
 
   return (
     <div>
+      <Navbar/>
       <main className="max-w-7xl mx-auto px-5 py-12">
 
         {/* Heading */}
